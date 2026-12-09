@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Morgan — UI/UX Developer & Front-End Engineer",
+  title: "Omar Ibrahim — UI/UX Designer & CS Student",
   description:
-    "Portfolio of Alex Morgan, a UI/UX developer turning complex problems into intuitive, production-ready web experiences — from the first wireframe to the final commit.",
+    "Portfolio of Omar Ibrahim Elsayed, a Computer Science student in Cairo, Egypt specializing in UI/UX Design (Figma), AI & Machine Learning foundations, and AI-assisted development.",
 };
 
 export default function RootLayout({

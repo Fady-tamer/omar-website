@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import { Tilt3DCard } from "./Tilt3DCard";
 
 function AnimatedCounter({
   value,
@@ -49,40 +50,42 @@ export function About() {
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[380px_1fr] lg:gap-20">
-          {/* Framed Portrait Card with Warm Cream Offset Backdrop & Figma Selection Handles */}
+          {/* Framed Portrait Card with Warm Cream Offset Backdrop & 3D Tilt */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5 }}
-            className="relative mx-auto w-full max-w-[380px]"
+            className="mx-auto w-full max-w-[380px]"
           >
-            <div
-              aria-hidden="true"
-              className="absolute -right-3 -bottom-3 h-full w-full rounded-lg border border-[#E6DFD5] bg-[#E6DFD5]/60"
-            />
-            {/* Figma-style corner anchor handles */}
-            <span aria-hidden="true" className="absolute -top-1 -left-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
-            <span aria-hidden="true" className="absolute -top-1 -right-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
-            <span aria-hidden="true" className="absolute -bottom-1 -left-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
-            <span aria-hidden="true" className="absolute -bottom-1 -right-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
+            <Tilt3DCard maxTilt={8} className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -right-3 -bottom-3 h-full w-full rounded-lg border border-[#E6DFD5] bg-[#E6DFD5]/60"
+              />
+              {/* Figma-style corner anchor handles */}
+              <span aria-hidden="true" className="absolute -top-1 -left-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
+              <span aria-hidden="true" className="absolute -top-1 -right-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
+              <span aria-hidden="true" className="absolute -bottom-1 -left-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
+              <span aria-hidden="true" className="absolute -bottom-1 -right-1 z-10 h-2.5 w-2.5 border border-[#0F1E36] bg-white" />
 
-            <div className="relative flex h-[340px] flex-col justify-between rounded-md border-[10px] border-white bg-[#F0E9DF] p-6 shadow-[0_18px_48px_rgba(15,30,54,0.07)] sm:h-[360px]">
-              <span className="font-mono text-[11px] text-[#475569]">
-                {portfolioData.about.portraitIndex}
-              </span>
-
-              <div className="select-none text-[84px] font-medium leading-none tracking-[-0.08em] text-[#0F1E36] sm:text-[96px]">
-                {portfolioData.about.monogramLarge}
-              </div>
-
-              <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-wider text-[#475569]">
-                <span>{portfolioData.about.portraitTag}</span>
-                <span className="hidden sm:inline">
-                  {portfolioData.about.portraitLabel}
+              <div className="relative flex h-[340px] flex-col justify-between rounded-md border-[10px] border-white bg-[#F0E9DF] p-6 shadow-[0_18px_48px_rgba(15,30,54,0.07)] sm:h-[360px]">
+                <span className="font-mono text-[11px] text-[#475569]">
+                  {portfolioData.about.portraitIndex}
                 </span>
+
+                <div className="select-none text-[84px] font-medium leading-none tracking-[-0.08em] text-[#0F1E36] sm:text-[96px]">
+                  {portfolioData.about.monogramLarge}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-wider text-[#475569]">
+                  <span>{portfolioData.about.portraitTag}</span>
+                  <span className="hidden sm:inline">
+                    {portfolioData.about.portraitLabel}
+                  </span>
+                </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </motion.div>
 
           {/* Narrative Bio */}

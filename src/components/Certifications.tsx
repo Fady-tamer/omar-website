@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { Tilt3DCard } from "./Tilt3DCard";
 
 export function Certifications() {
   return (
@@ -30,8 +31,12 @@ export function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="flex flex-col justify-between rounded-2xl border border-[#E6DFD5] bg-white p-6 shadow-[0_10px_30px_rgba(15,30,54,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#0F1E36]/35 sm:p-7"
+              className="h-full"
             >
+              <Tilt3DCard
+                maxTilt={5}
+                className="flex h-full flex-col justify-between rounded-2xl border border-[#E6DFD5] bg-white p-6 shadow-[0_10px_30px_rgba(15,30,54,0.04)] transition-colors duration-200 hover:border-[#0F1E36]/35 sm:p-7"
+              >
               <div>
                 <div className="inline-flex rounded-md bg-[#F0E9DF] px-3 py-1.5 text-[12px] font-semibold text-[#0F1E36]">
                   {cert.issuerBadge}
@@ -63,6 +68,7 @@ export function Certifications() {
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>

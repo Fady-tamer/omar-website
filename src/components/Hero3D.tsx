@@ -79,6 +79,7 @@ export function Hero3D() {
 
               <a
                 href={portfolioData.brand.resumeUrl}
+                download="Omar-Ibrahim-CV.pdf"
                 className="inline-flex items-center gap-2 rounded-lg border border-[#E6DFD5] bg-white px-5 py-3.5 text-[14px] font-medium text-[#0F1E36] transition-all duration-200 hover:bg-[#F0E9DF] hover:-translate-y-0.5"
               >
                 {portfolioData.hero.secondaryCta}
@@ -107,7 +108,7 @@ export function Hero3D() {
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#475569]">
                   <Move3d className="h-3.5 w-3.5 text-[#0F1E36]" />
-                  Drag
+                  Drag · Click
                 </span>
               </div>
 

@@ -8,6 +8,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/portfolio";
+import { Tilt3DCard } from "./Tilt3DCard";
 
 function ProjectMockup({ project }: { project: ProjectItem }) {
   return (
@@ -28,31 +29,31 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
         </div>
 
         {/* Mockup Content by Project */}
-        {project.mockupType === "forma" && (
+        {project.mockupType === "figma-uiux" && (
           <div className="grid flex-1 grid-cols-[88px_1fr] bg-[#F7F8FA]">
-            <div className="flex flex-col gap-2.5 bg-[#274C62] p-3 text-white">
-              <span className="text-[12px] font-semibold">forma.</span>
+            <div className="flex flex-col gap-2.5 bg-[#0F1E36] p-3 text-white">
+              <span className="text-[11px] font-semibold">figma.</span>
               <div className="flex flex-col gap-1 text-[8px] text-[#D8E1EC]">
-                <span className="font-medium text-white">Overview</span>
-                <span>Transactions</span>
-                <span>Budgets</span>
-                <span>Analytics</span>
+                <span className="font-medium text-white">Wireframes</span>
+                <span>Components</span>
+                <span>Prototype</span>
+                <span>Handoff</span>
               </div>
             </div>
             <div className="flex flex-col justify-between p-3.5">
               <div>
-                <div className="text-[12px] font-semibold text-[#0F1E36]">
-                  Your money, at a glance.
+                <div className="text-[13px] font-semibold text-[#0F1E36]">
+                  UI/UX Design System
                 </div>
                 <div className="text-[8px] text-[#475569]">
-                  Welcome back, Jamie. Here’s where you stand.
+                  75-Hour Diploma · Instant Software Solutions
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { label: "BALANCE", val: "$24,680" },
-                  { label: "THIS MONTH", val: "$6,840" },
-                  { label: "SAVED", val: "$1,240" },
+                  { label: "WIREFRAMES", val: "12 Flows" },
+                  { label: "PROTOTYPES", val: "Interactive" },
+                  { label: "TOKENS", val: "WCAG AA" },
                 ].map((tile) => (
                   <div
                     key={tile.label}
@@ -61,18 +62,55 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
                     <div className="font-mono text-[6px] text-[#475569]">
                       {tile.label}
                     </div>
-                    <div className="mt-0.5 text-[10px] font-semibold text-[#0F1E36]">
+                    <div className="mt-0.5 text-[9px] font-semibold text-[#0F1E36]">
                       {tile.val}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="flex items-end gap-1.5 pt-1">
-                {[38, 62, 48, 84, 56, 72, 92].map((h, i) => (
+              <div className="flex gap-2">
+                <span className="rounded bg-[#0F1E36] px-2.5 py-1 text-[8px] font-medium text-white">
+                  Primary CTA
+                </span>
+                <span className="rounded border border-[#E6DFD5] bg-white px-2.5 py-1 text-[8px] font-medium text-[#0F1E36]">
+                  Secondary
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {project.mockupType === "iti-aiml" && (
+          <div className="grid flex-1 grid-cols-[88px_1fr] bg-white">
+            <div className="flex flex-col gap-2.5 bg-[#274C62] p-3 text-white">
+              <span className="text-[11px] font-semibold">iti.ml</span>
+              <div className="flex flex-col gap-1 text-[8px] text-[#D8E1EC]">
+                <span className="font-medium text-white">Data Prep</span>
+                <span>Exploration</span>
+                <span>Neural Nets</span>
+                <span>Metrics</span>
+              </div>
+            </div>
+            <div className="flex flex-col justify-between p-3.5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[12px] font-semibold text-[#0F1E36]">
+                    ML Foundations Pipeline
+                  </div>
+                  <div className="text-[8px] text-[#475569]">
+                    90 Hours · Python, Data Prep & Deep Learning
+                  </div>
+                </div>
+                <span className="rounded bg-[#F0E9DF] px-2 py-0.5 font-mono text-[7px] font-medium text-[#0F1E36]">
+                  PYTHON
+                </span>
+              </div>
+              <div className="flex items-end gap-1.5 rounded-md bg-[#FAF7F2] p-3">
+                {[42, 58, 65, 78, 86, 91, 95].map((h, i) => (
                   <div
                     key={i}
-                    className="flex-1 rounded-t bg-[#274C62]/80"
-                    style={{ height: `${Math.round(h * 0.35)}px` }}
+                    className="flex-1 rounded-t bg-[#274C62]/85"
+                    style={{ height: `${Math.round(h * 0.42)}px` }}
                   />
                 ))}
               </div>
@@ -80,109 +118,48 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
           </div>
         )}
 
-        {project.mockupType === "serein" && (
-          <div className="flex flex-1 flex-col justify-between bg-[#FAF7F2] p-4">
-            <div className="text-[13px] font-semibold text-[#0F1E36]">
-              serein
-            </div>
-            <div>
-              <div className="text-[18px] font-medium leading-tight text-[#0F1E36]">
-                Good care starts
-                <br />
-                with being heard.
-              </div>
-              <div className="mt-1 text-[9px] text-[#475569]">
-                Find the right specialist, on your terms.
-              </div>
-            </div>
-            <div className="flex items-center justify-between rounded-md border border-[#E6DFD5] bg-white px-3 py-2 text-[9px] text-[#0F1E36]">
-              <span className="text-[#475569]">Specialty ↓ &nbsp; Location ↓</span>
-              <span className="font-semibold">Find care ↗</span>
-            </div>
-            <div className="flex gap-4 text-[8px] font-medium text-[#0F1E36]">
-              <span>Primary care ↗</span>
-              <span>Mental health ↗</span>
-              <span>Specialist care ↗</span>
-            </div>
-          </div>
-        )}
-
-        {project.mockupType === "baseline" && (
-          <div className="grid flex-1 grid-cols-[88px_1fr] bg-white">
-            <div className="flex flex-col gap-2.5 bg-[#0F1E36] p-3 text-white">
-              <span className="text-[11px] font-semibold">baseline</span>
-              <div className="flex flex-col gap-1 text-[8px] text-[#D8E1EC]">
-                <span>Foundations</span>
-                <span className="font-medium text-white">Components</span>
-                <span>Patterns</span>
-                <span>Resources</span>
-              </div>
-            </div>
-            <div className="flex flex-col justify-between p-3.5">
-              <div>
-                <div className="text-[16px] font-semibold text-[#0F1E36]">
-                  Button
-                </div>
-                <div className="text-[8px] text-[#475569]">
-                  A clear next step, for every interaction.
-                </div>
-              </div>
-              <div className="flex flex-col gap-2 rounded-md bg-[#FAF7F2] p-3">
-                <div className="flex gap-2">
-                  <span className="rounded bg-[#0F1E36] px-2.5 py-1 text-[8px] font-medium text-white">
-                    Primary
-                  </span>
-                  <span className="rounded border border-[#E6DFD5] bg-white px-2.5 py-1 text-[8px] font-medium text-[#0F1E36]">
-                    Secondary
-                  </span>
-                  <span className="rounded px-2.5 py-1 text-[8px] font-medium text-[#0F1E36]">
-                    Tertiary
-                  </span>
-                </div>
-                <div className="flex gap-2">
-                  <span className="rounded bg-[#0F1E36] px-2.5 py-1 text-[8px] font-medium text-white">
-                    Default
-                  </span>
-                  <span className="rounded border border-[#E6DFD5] bg-white px-2.5 py-1 text-[8px] font-medium text-[#0F1E36]">
-                    Hover
-                  </span>
-                  <span className="rounded border border-[#E6DFD5] bg-[#F0E9DF] px-2.5 py-1 text-[8px] font-medium text-[#475569]">
-                    Disabled
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {project.mockupType === "objects" && (
+        {project.mockupType === "ai-prompt" && (
           <div className="flex flex-1 flex-col justify-between bg-[#FAF7F2] p-4">
             <div className="flex items-center justify-between text-[#0F1E36]">
-              <span className="text-[14px] font-medium">objects.</span>
-              <span className="text-[8px] text-[#475569]">
-                Shop &nbsp; Journal &nbsp; Bag (0)
+              <span className="text-[12px] font-semibold">ai.workflow</span>
+              <span className="rounded bg-[#F0E9DF] px-2 py-0.5 font-mono text-[7px] text-[#0F1E36]">
+                CLAUDE + FIGMA
               </span>
             </div>
-            <div className="grid grid-cols-[1.2fr_0.8fr] items-center gap-3 rounded-md bg-[#E9E2D7] p-3">
-              <div>
-                <div className="font-mono text-[6px] tracking-wider text-[#475569]">
-                  MADE FOR THE EVERYDAY
-                </div>
-                <div className="mt-1 text-[16px] font-medium leading-tight text-[#0F1E36]">
-                  Fewer things.
-                  <br />
-                  Better living.
-                </div>
-                <div className="mt-2 text-[8px] font-medium text-[#0F1E36]">
-                  Discover the collection ↗
-                </div>
+            <div className="rounded-md border border-[#E6DFD5] bg-white p-3">
+              <div className="font-mono text-[7px] text-[#475569]">
+                {"// AI-Assisted Code Optimization"}
               </div>
-              <div className="flex flex-col items-center justify-center rounded bg-[#FAF7F2] p-3">
-                <div className="h-14 w-10 rounded-2xl bg-gradient-to-b from-[#D4C5B0] to-[#B8A48C]" />
-                <span className="mt-1.5 font-mono text-[6px] text-[#475569]">
-                  THE ESSENTIALS / 01
-                </span>
+              <div className="mt-1.5 text-[13px] font-medium leading-snug text-[#0F1E36]">
+                Faster iteration from Figma spec to clean, optimized code.
               </div>
+            </div>
+            <div className="flex gap-3 font-mono text-[8px] text-[#475569]">
+              <span>✓ Prompt Engineering</span>
+              <span>✓ Code Review</span>
+              <span>✓ VS Code</span>
+            </div>
+          </div>
+        )}
+
+        {project.mockupType === "cpp-oop" && (
+          <div className="flex flex-1 flex-col justify-between bg-[#0F1E36] p-4 text-[#FAF7F2]">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] font-semibold">
+                modern_academy.cpp
+              </span>
+              <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[7px]">
+                OOP · C++ / PYTHON
+              </span>
+            </div>
+            <div className="rounded-md bg-white/10 p-3 font-mono text-[8px] leading-relaxed text-[#FAF7F2]/90">
+              <div>class SystemModule &#123;</div>
+              <div className="pl-3">public: virtual void execute() = 0;</div>
+              <div>&#125;;</div>
+            </div>
+            <div className="flex justify-between font-mono text-[7px] text-[#FAF7F2]/70">
+              <span>Encapsulation · Inheritance</span>
+              <span>2nd Year CS</span>
             </div>
           </div>
         )}
@@ -271,9 +248,12 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                whileHover={{ y: -4 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#E6DFD5] bg-white shadow-[0_12px_36px_rgba(15,30,54,0.05)] transition-shadow duration-300 hover:shadow-[0_20px_48px_rgba(15,30,54,0.09)]"
+                className="h-full"
               >
+                <Tilt3DCard
+                  maxTilt={6}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6DFD5] bg-white shadow-[0_12px_36px_rgba(15,30,54,0.05)] transition-shadow duration-300 hover:shadow-[0_20px_48px_rgba(15,30,54,0.1)]"
+                >
                 {/* 16:9 Interactive Preview */}
                 <div className="overflow-hidden border-b border-[#E6DFD5] transition-transform duration-300 group-hover:scale-[1.01]">
                   <ProjectMockup project={project} />
@@ -331,6 +311,7 @@ export function Projects() {
                     </div>
                   </div>
                 </div>
+                </Tilt3DCard>
               </motion.article>
             ))}
           </AnimatePresence>

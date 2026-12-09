@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { Tilt3DCard } from "./Tilt3DCard";
 
 export function Skills() {
   return (
@@ -28,8 +29,12 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="group flex flex-col justify-between rounded-2xl border border-[#E6DFD5] bg-white p-6 shadow-[0_10px_30px_rgba(15,30,54,0.04)] transition-colors duration-200 hover:border-[#0F1E36]/40 sm:p-7"
+              className="h-full"
             >
+              <Tilt3DCard
+                maxTilt={5}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-[#E6DFD5] bg-white p-6 shadow-[0_10px_30px_rgba(15,30,54,0.04)] transition-colors duration-200 hover:border-[#0F1E36]/40 sm:p-7"
+              >
               <div>
                 <div className="flex items-center justify-between font-mono text-[11px] text-[#475569]">
                   <span>{group.index}</span>
@@ -57,6 +62,7 @@ export function Skills() {
                   </li>
                 ))}
               </ul>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>
